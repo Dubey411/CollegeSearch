@@ -134,7 +134,7 @@ export default function HomePage() {
       {/* ── Features ── */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-sm font-bold uppercase tracking-widest text-accent">What's inside</p>
+          <p className="text-sm font-bold uppercase tracking-widest text-accent">What&apos;s inside</p>
           <h2 className="mt-2 text-4xl font-black tracking-tight text-ink">Built right, from the ground up</h2>
           <p className="mt-3 text-muted max-w-xl mx-auto">
             Every feature follows a modern and clean architecture — server components, Prisma queries, secure user sessions, and zero client-side data fetching.
