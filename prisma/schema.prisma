@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String         @id @default(cuid())
+  email     String         @unique
+  name      String?
+  image     String?
+  saved     SavedCollege[]
+  createdAt DateTime       @default(now())
+}
+
+model College {
+  id          String         @id @default(cuid())
+  name        String
+  slug        String         @unique
+  location    String
+  city        String
+  state       String
+  type        String
+  established Int?
+  website     String?
+  imageUrl    String?
+  fees        CollegeFees?
+  courses     Course[]
+  placements  Placement[]
+  reviews     Review[]
+  savedBy     SavedCollege[]
+  rating      Float          @default(0)
+  reviewCount Int            @default(0)
+  createdAt   DateTime       @default(now())
+}
+
+model CollegeFees {
+  id        String  @id @default(cuid())
+  collegeId String  @unique
+  college   College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  minFee    Int
+  maxFee    Int
+  hostelFee Int?
+}
+
+model Course {
+  id        String  @id @default(cuid())
+  collegeId String
+  college   College @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  name      String
+  duration  Int
+  seats     Int?
+  fees      Int?
+}
+
+model Placement {
+  id             String   @id @default(cuid())
+  collegeId      String
+  college        College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  year           Int
+  avgPackage     Float
+  highestPackage Float
+  placementRate  Float
+  topRecruiters  String[]
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  collegeId  String
+  college    College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  authorName String
+  rating     Float
+  title      String
+  body       String
+  pros       String?
+  cons       String?
+  createdAt  DateTime @default(now())
+}
+
+model SavedCollege {
+  id        String   @id @default(cuid())
+  userId    String
+  collegeId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  college   College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, collegeId])
+}
